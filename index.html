@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>フォーカス・ブリージング 制作サイト</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="岡崎組の制作進行資料をまとめたデータベース">
+<meta property="og:title" content="フォーカス・ブリージング 制作サイト">
+<meta property="og:description" content="岡崎組の制作進行資料をまとめたデータベース">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2b2531;--sub:#6a6272;--line:#d8d3db;--red:#c8372d;--hand:"Klee One","Hiragino Maru Gothic ProN","Yu Kyokasho","YuKyokasho",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;line-break:strict;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+[hidden]{display:none!important}
+.in{max-width:860px;margin:auto;padding:0 20px}
+#list h2{font:600 24px/1.4 var(--hand)}
+.s{color:var(--sub)}
+.hero{position:relative;height:clamp(460px,66vh,640px);overflow:hidden;background:#7d6a86}
+.hero>div{position:absolute;inset:0;z-index:1;display:grid;place-items:center}
+.hero h1{width:100%;line-height:0}
+.sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#2b204059,#2b204080 50%,#2b204033)}
+.logo{display:block;width:min(92%,620px);margin:auto;fill:#fff;stroke:#fff;stroke-width:15;stroke-linejoin:round;filter:drop-shadow(0 1px 5px #2b2040aa)}
+h1{font:400 clamp(40px,11.5vw,60px)/1.25 "Zen Antique Soft","Hiragino Mincho ProN","Yu Mincho",serif}
+#mb{position:absolute;z-index:2;top:10px;right:8px;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:500 16px/1 "Zen Kaku Gothic New",sans-serif;text-shadow:0 0 6px #2b2040;cursor:pointer}
+dialog{width:100%;max-width:none;margin:0;border:0;padding:12px 20px 20px;color:inherit;background:#fff}
+dialog::backdrop{background:#2b253199}
+dialog a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font:600 20px var(--hand)}
+dialog button{min-height:44px;margin-top:8px;padding:0;border:0;background:none;color:var(--sub);font:inherit;cursor:pointer}
+.intro{padding-top:28px}
+#count{padding-top:52px;display:grid;grid-template-columns:1fr;gap:20px 56px}
+#cd{display:flex;align-items:baseline;gap:.12em;font:600 34px/1 var(--hand);margin:14px 0 12px}
+#cd b{font-size:104px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#cal{display:grid;grid-template-columns:repeat(14,1fr);font-size:14px;line-height:1;font-variant-numeric:tabular-nums;border-top:1px solid var(--ink)}
+#cal span{position:relative;height:34px;display:grid;place-items:center}
+#cal .h{height:26px;font-size:13px;color:var(--sub)}
+#cal .r{color:var(--red)}
+#cal .o{color:var(--sub)}
+#cal .m{font-weight:700;white-space:nowrap;font-size:13px}
+#cal svg{position:absolute;inset:2px 0;width:100%;height:30px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;overflow:visible}
+#cal .g{font-weight:700;font-size:13px;white-space:nowrap}
+#cal .g svg{inset:-5px -5px;width:calc(100% + 10px);height:44px;stroke:var(--red);stroke-width:2.4}
+#news,#plan,#docsec{padding-top:64px}
+#news ul{margin-top:10px;border-top:1px solid var(--ink)}
+#news li{border-bottom:1px solid var(--line)}
+#news li>*{display:grid;grid-template-columns:3.6em 1fr;gap:0 12px;padding:15px 0 13px;color:inherit;text-decoration:none}
+#news .d{font-size:15px;line-height:1.9;font-variant-numeric:tabular-nums}
+#news b{font-size:17px;line-height:1.6}
+#news b i{font-style:normal;font-size:13px;color:var(--red);margin-left:.7em;white-space:nowrap}
+#news p{grid-column:2;font-size:15px;line-height:1.75;white-space:pre-line}
+#news .go{grid-column:2;font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:.3em}
+#news a:active{opacity:.5}
+#more{min-height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.35em;cursor:pointer}
+#docsec{padding-bottom:88px}
+.ln{margin-top:10px;border-top:1px solid var(--ink)}
+.ln a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:15px 0 13px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-size:19px;font-weight:700;line-height:1.5}
+.ln span{font-size:14px;font-weight:400;color:var(--sub);white-space:nowrap}
+#chips{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:4px}
+#chips button{min-height:44px;padding:0;border:0;background:none;color:var(--sub);font:inherit;cursor:pointer}
+#chips button[aria-pressed=true]{color:var(--ink);font-weight:700;text-decoration:underline 2px var(--red);text-underline-offset:.45em}
+#docs{border-top:1px solid var(--ink)}
+#docs a{display:grid;grid-template-columns:3.6em 1fr;gap:0 12px;padding:15px 0 13px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+#docs .d{font-size:15px;line-height:1.9;font-variant-numeric:tabular-nums}
+#docs b{font-size:19px;line-height:1.5}
+#docs .s{grid-column:2;font-size:14px;line-height:1.7}
+.ln a:hover,#docs a:hover b,dialog a:hover{text-decoration:underline;text-underline-offset:.3em}
+.ln a,#docs a,dialog a,#mb,#chips button,#bar a,#bar button{transition:opacity .18s,color .18s,transform .25s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
+.ln a:active,#docs a:active,dialog a:active{opacity:.5;transform:translateX(6px)}
+#mb:active,#chips button:active,#bar a:active,#bar button:active{opacity:.5}
+#chips button{text-decoration:underline 2px transparent;text-underline-offset:.45em;transition:color .25s,text-decoration-color .25s,opacity .18s}
+footer{max-width:860px;margin:auto;padding:20px;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
+#view{max-width:900px;margin:auto;padding-bottom:64px}
+#bar{position:sticky;top:0;z-index:1;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:4px 12px}
+#bar h2{flex:1;font-size:17px;line-height:1.4;outline:0}
+#bar a,#bar button{min-height:44px;display:flex;align-items:center;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:500;text-decoration:underline;text-underline-offset:.3em;cursor:pointer;white-space:nowrap}
+#msg{padding:24px 20px}
+.pg{margin:0;border-bottom:8px solid #eeebf0}
+.no{display:block;padding:6px 12px 0;font-size:13px;line-height:1.5;color:var(--sub);text-align:right}
+.fr{overflow-x:auto}
+.pg img{display:block;width:100%;height:auto}
+.half .fr{overflow:hidden}
+.half .fr+.fr{border-top:1px dashed var(--line)}
+.half img{max-width:none}
+.doc{padding:24px 20px 8px;max-width:720px;margin:auto}
+.doc h3{font:600 22px/1.5 var(--hand);margin:40px 0 8px}.doc h3:first-child{margin-top:0}
+.doc h4{font-size:16px;margin:24px 0 4px}
+.doc p,.doc li{margin:0 0 14px}.doc ul{list-style:disc;padding-left:1.2em}
+.doc .c{font-size:14px;line-height:1.7;color:var(--sub)}
+.big .pg img{width:220%;max-width:none}
+@media(max-width:699px){.big.sp .pg img{width:100%}}
+@media(min-width:760px){.big .pg img{width:150%}}
+@media(max-width:699px){
+.hero{height:clamp(340px,54vh,460px)}
+.logo{width:88%}
+.intro{padding-top:22px}
+#count{padding-top:36px;gap:20px}
+#news,#plan,#docsec{padding-top:52px}
+#docsec{padding-bottom:56px}
+#cal{grid-template-columns:repeat(7,1fr);font-size:17px}
+#cal span{height:42px}
+#cal .h{height:30px;font-size:14px}
+#cal .h:nth-child(n+8){display:none}
+#cal .m,#cal .g{font-size:16px}
+#cal svg{inset:5px 8px;width:calc(100% - 16px);height:32px}
+#cal .g svg{inset:-2px 0;width:100%;height:46px}
+#cal .gap{grid-column:1/-1;height:34px;font-size:14px;color:var(--sub)}
+#news li>*,#docs a{grid-template-columns:3em 1fr;gap:0 10px}
+#news b{font-size:18px}#news p{font-size:16px}
+#docs .s,.ln span,#news .go{font-size:15px}
+.ln a{padding:18px 0 16px}
+}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media(min-width:700px){.logo{stroke-width:5}#count{grid-template-columns:auto 1fr;align-items:start;padding-top:60px}#cd b{font-size:136px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="list">
+<header class="hero">
+<img class="sky" src="sky.jpg" width="2000" height="1125" alt="夕焼けの屋上。川と二本の橋が見える">
+<button id="mb" type="button" aria-haspopup="dialog">メニュー</button>
+<div><h1><svg class="logo" role="img" aria-label="フォーカス・ブリージング" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3339 1211"><path d="M228 1203C225 1202 223 1200 222 1194C220 1186 222 1182 230 1175C233 1172 243 1163 251 1155C265 1141 269 1138 275 1138C280 1138 281 1138 309 1111C314 1107 320 1101 324 1099C327 1096 336 1088 343 1081C351 1073 365 1060 375 1050C429 998 490 937 512 913C517 907 523 901 525 900C527 898 545 878 554 868C559 861 569 849 594 821C601 814 612 800 619 791C633 773 646 757 651 750C653 748 660 738 667 727C675 716 681 706 683 705C684 704 687 699 689 696C691 692 695 684 698 680C706 668 727 626 731 614C733 609 735 604 736 602C740 591 742 579 742 560C743 538 740 531 727 519C719 511 692 495 686 495C685 495 682 494 680 493C659 485 591 482 562 489C557 490 551 491 548 491C545 491 538 492 532 494C527 495 519 496 514 497C509 497 502 499 498 500C495 501 489 503 485 504C474 506 447 514 438 517C433 519 424 522 418 524C392 532 323 564 286 586C261 601 257 603 250 607C246 609 240 613 235 617C230 620 225 624 222 625C220 626 216 629 213 631C211 633 206 637 204 638C201 640 198 642 197 643C196 644 192 647 187 650C182 653 177 656 176 658C175 660 172 662 170 664C167 665 164 668 162 670C159 672 154 676 150 678C145 680 139 685 134 689C131 693 124 699 119 702C114 706 103 717 93 726C83 736 73 745 70 746C66 749 64 752 56 765C42 788 40 797 48 796C50 795 54 795 56 794C59 794 60 794 62 796C66 800 66 801 62 806C53 815 37 820 23 817C8 813 6 808 13 792C16 785 17 783 32 766C66 725 92 701 144 663C153 655 164 647 166 645C169 643 174 640 176 639C178 637 182 634 184 632C186 631 190 628 192 627C195 626 200 622 205 619C221 607 240 594 255 587C263 582 272 577 274 576C276 574 283 570 288 568C293 565 300 561 304 559C312 554 346 537 357 532C362 530 368 527 371 526C380 521 415 508 428 504C447 498 482 488 492 486C497 485 507 483 514 481C527 478 535 477 554 473C582 469 642 467 658 471C661 472 666 472 670 473C681 475 702 481 713 487C739 500 752 514 759 536C762 547 763 571 759 578C758 581 757 585 757 588C757 592 756 595 755 598C753 601 751 607 750 610C749 614 746 620 745 623C744 626 742 630 741 632C739 638 714 688 711 692C709 695 707 699 705 701C704 704 701 709 698 712C696 716 693 721 691 724C686 731 676 745 672 750C670 752 668 756 667 758C663 765 652 778 632 800C628 805 625 808 625 809C625 809 620 815 614 822C609 828 601 838 597 842C593 847 589 853 587 854C585 856 574 869 563 883C541 909 379 1072 345 1101C340 1106 314 1130 282 1159C274 1167 262 1178 257 1184C240 1202 235 1206 228 1203zM746 1046C742 1043 741 1039 741 1024C741 1000 743 973 745 958C748 942 747 938 744 937C739 936 736 938 714 958C705 966 686 978 680 979C672 981 667 977 670 970C671 967 676 962 678 962C687 962 714 938 743 906C752 896 753 893 754 888C756 879 752 878 736 884C730 886 723 889 720 890C711 892 702 897 697 901C694 904 687 908 678 913C671 917 662 922 658 924C648 932 641 933 637 929C628 920 639 908 664 900C667 899 674 895 679 892C685 889 693 885 698 883C703 881 711 877 715 876C719 874 730 870 738 868C758 862 759 861 759 851C759 842 764 823 768 815C771 807 779 804 786 807C793 810 793 812 788 822C785 827 783 832 783 834C783 835 782 840 780 846C777 857 777 859 784 861C793 862 796 865 795 871C794 874 790 876 787 876C782 876 779 880 776 891C775 896 774 902 775 904C775 906 774 909 773 913C772 916 771 919 771 920C771 921 770 924 768 927C766 931 765 934 765 937C765 945 763 962 761 969C759 977 759 976 764 988C765 990 765 993 764 999C764 1004 763 1013 763 1020C763 1032 763 1032 759 1038C754 1047 750 1049 746 1046zM2196 970C2190 968 2189 960 2192 951C2194 946 2194 939 2195 892C2196 863 2198 832 2198 824C2198 815 2199 790 2200 768C2201 745 2202 720 2202 712C2203 703 2204 683 2204 666C2206 625 2208 600 2210 572C2212 533 2211 485 2208 469C2206 458 2209 449 2217 445C2222 443 2226 443 2228 446C2231 449 2231 559 2228 576C2228 580 2227 590 2227 600C2226 609 2226 622 2225 628C2225 634 2223 654 2223 672C2222 690 2221 712 2220 722C2219 737 2217 796 2216 818C2216 823 2216 836 2215 846C2214 857 2214 883 2213 905C2213 947 2212 958 2209 965C2207 970 2202 972 2196 970zM1322 960C1311 953 1298 931 1296 915C1295 911 1294 905 1293 900C1289 878 1291 826 1297 788C1298 777 1298 774 1293 774C1288 774 1280 780 1276 786C1270 795 1269 795 1258 795C1246 794 1244 792 1244 783C1244 775 1245 772 1254 769C1257 768 1263 765 1267 762C1277 756 1282 754 1292 750C1304 745 1306 743 1310 733C1311 728 1312 724 1312 723C1312 722 1313 718 1314 713C1316 709 1317 705 1317 704C1317 698 1341 631 1348 618C1353 607 1355 604 1360 603C1363 603 1370 606 1372 609C1373 610 1374 628 1374 633C1374 636 1369 641 1367 641C1364 641 1361 643 1357 648C1355 651 1351 656 1349 658C1346 662 1346 663 1346 667C1346 671 1345 673 1343 675C1342 677 1341 680 1340 682C1340 685 1338 690 1336 693C1335 697 1333 701 1333 702C1333 704 1332 706 1331 709C1330 712 1326 729 1326 731C1326 735 1333 737 1340 734C1347 731 1379 727 1395 727C1401 727 1408 727 1411 726C1421 724 1428 727 1430 735C1436 767 1409 852 1385 876C1377 884 1375 884 1366 870C1360 859 1359 856 1359 845C1359 829 1365 819 1371 822C1372 823 1373 824 1373 825C1375 833 1377 843 1378 844C1379 846 1383 847 1385 844C1387 842 1398 817 1398 814C1398 813 1399 809 1401 806C1404 796 1409 772 1410 760C1410 750 1410 750 1408 748C1405 745 1389 743 1382 745C1380 745 1376 746 1374 746C1371 746 1367 747 1365 747C1363 748 1357 749 1352 750C1335 751 1328 755 1325 767C1323 776 1319 784 1316 788C1314 789 1314 792 1314 795C1313 797 1313 801 1312 802C1311 804 1310 808 1310 811C1310 814 1310 819 1309 821C1308 824 1308 835 1308 865C1308 904 1308 904 1310 916C1314 932 1319 941 1326 947C1333 952 1334 954 1333 958C1331 962 1327 963 1322 960zM3011 911C2995 902 2988 893 2987 880C2987 867 2991 866 2998 876C3000 878 3003 883 3006 886C3013 895 3021 900 3026 897C3029 895 3039 882 3044 873C3046 868 3050 861 3052 858C3058 848 3079 807 3084 793C3087 786 3091 775 3093 770C3098 757 3105 738 3106 732C3107 729 3108 725 3109 723C3110 721 3112 715 3114 709C3115 703 3118 694 3120 688C3121 683 3123 674 3124 669C3125 664 3126 658 3127 656C3127 653 3129 645 3130 638C3133 616 3135 605 3136 598C3139 584 3144 552 3145 544C3145 540 3146 532 3147 526C3148 519 3150 508 3150 500C3151 493 3153 480 3154 471C3156 457 3157 442 3160 405C3162 379 3162 316 3160 306C3157 296 3152 286 3148 283C3140 278 3102 280 3095 286C3094 287 3089 290 3084 292C3043 309 3019 332 3004 365C2992 395 2985 402 2977 396C2972 391 2971 385 2976 376C2977 373 2980 366 2983 360C2985 353 2990 339 2995 329C3001 313 3006 301 3010 290C3012 282 3016 270 3017 266C3019 260 3026 244 3030 237C3036 227 3046 223 3052 229C3055 232 3055 233 3045 252C3038 267 3034 274 3029 288C3025 298 3030 300 3041 293C3051 286 3071 277 3078 275C3081 274 3087 271 3092 269C3121 258 3156 259 3168 270C3172 275 3178 288 3178 295C3178 297 3179 302 3180 306C3182 314 3182 316 3182 334C3181 344 3181 367 3180 384C3180 404 3178 421 3178 427C3176 440 3174 452 3173 469C3172 476 3171 485 3171 489C3170 493 3169 501 3169 508C3168 516 3167 526 3166 532C3163 545 3162 554 3161 566C3160 572 3159 577 3159 578C3158 579 3157 586 3157 592C3157 598 3156 605 3155 606C3154 607 3153 611 3153 614C3152 625 3150 633 3148 641C3147 646 3146 651 3146 653C3146 654 3145 660 3144 666C3142 671 3141 678 3140 682C3139 686 3138 689 3138 690C3137 692 3136 695 3136 698C3135 704 3131 720 3129 724C3129 726 3128 728 3128 729C3128 730 3127 733 3126 735C3124 740 3122 747 3119 757C3117 761 3115 767 3114 771C3112 775 3108 784 3105 793C3098 813 3082 845 3076 856C3073 860 3069 867 3067 872C3044 913 3042 915 3026 915C3018 915 3017 915 3011 911zM1506 865C1503 863 1501 860 1501 857C1501 853 1521 813 1541 778C1546 767 1566 727 1574 708C1584 687 1584 681 1578 680C1573 680 1560 687 1555 693C1553 695 1550 699 1548 701C1544 705 1544 706 1545 716C1545 721 1543 724 1538 728C1532 732 1520 731 1515 726C1507 718 1511 710 1533 688C1559 662 1575 656 1593 664C1608 671 1607 680 1587 721C1575 746 1575 747 1585 745C1592 745 1592 745 1602 750C1614 757 1622 762 1636 771C1642 776 1652 781 1657 784C1668 789 1670 790 1670 794C1670 800 1664 802 1656 798C1654 797 1650 795 1647 795C1644 794 1631 787 1618 781C1606 775 1592 768 1589 767C1582 765 1578 762 1578 759C1578 755 1571 753 1569 756C1569 757 1564 766 1559 776C1555 785 1549 796 1547 799C1543 806 1528 836 1528 838C1528 839 1529 840 1530 842C1533 845 1532 847 1524 856C1514 866 1512 867 1506 865zM921 847C917 844 915 833 918 829C919 827 941 819 960 814C968 812 981 808 988 805C1008 800 1022 796 1030 795C1034 795 1038 794 1040 794C1057 789 1125 786 1132 789C1138 792 1138 799 1133 803C1131 804 1127 805 1100 805C1069 805 1046 807 1024 813C1021 814 1017 815 1015 815C1013 816 1008 817 1004 819C1000 821 994 823 992 824C989 825 982 827 976 829C970 831 963 834 960 835C957 835 953 837 950 839C943 842 927 848 925 848C924 848 922 847 921 847zM1946 797C1941 792 1945 776 1955 771C1960 768 1960 768 1972 750C1974 746 1979 739 1982 734C1998 710 2005 685 1999 676C1992 665 1953 666 1929 678C1918 683 1888 711 1883 720C1876 733 1860 738 1852 730C1845 723 1847 715 1857 709C1859 708 1865 704 1869 700C1899 673 1918 662 1949 655C1959 652 1978 651 1986 651C1998 652 2013 662 2018 672C2024 685 2013 722 1996 745C1993 749 1984 762 1975 775C1966 788 1958 798 1957 799C1954 801 1949 800 1946 797zM2548 743C2542 740 2539 732 2541 726C2542 723 2543 719 2543 716C2544 708 2547 698 2549 694C2552 689 2559 669 2564 652C2565 646 2569 635 2572 626C2575 618 2578 609 2579 606C2581 598 2597 563 2600 560C2602 558 2604 558 2606 560C2609 562 2608 568 2605 576C2599 587 2597 592 2594 607C2590 624 2587 637 2582 654C2580 661 2578 670 2577 672C2576 675 2575 678 2575 679C2573 683 2569 700 2569 705C2569 707 2568 712 2568 715C2567 719 2566 722 2566 723C2566 726 2558 740 2556 742C2553 744 2551 744 2548 743zM1746 739C1734 731 1741 717 1758 717C1773 717 1772 732 1758 739C1753 741 1750 741 1746 739zM2144 714C2133 712 2125 698 2122 679C2120 658 2121 626 2125 618C2129 610 2137 608 2142 614C2146 618 2146 620 2142 636C2140 648 2140 676 2142 685C2145 693 2146 694 2153 698C2167 705 2160 717 2144 714zM2758 682C2751 676 2752 667 2761 658C2763 656 2767 652 2769 648C2771 644 2776 637 2780 631C2783 625 2788 618 2789 616C2791 613 2795 608 2798 603C2801 599 2805 593 2807 589C2819 566 2849 516 2852 512C2857 507 2862 508 2862 514C2862 516 2860 520 2858 524C2852 537 2841 560 2841 562C2841 565 2833 580 2828 586C2825 589 2823 593 2823 593C2823 596 2807 625 2798 640C2796 642 2792 649 2789 654C2782 668 2777 675 2771 680C2765 686 2762 686 2758 682zM2297 681C2290 678 2286 670 2290 666C2291 664 2293 664 2301 663C2310 662 2323 658 2340 651C2345 649 2351 647 2354 646C2358 645 2364 642 2368 640C2376 635 2379 634 2383 637C2388 640 2385 644 2371 652C2348 667 2339 671 2319 680C2310 683 2303 684 2297 681zM2741 644C2735 643 2733 641 2735 637C2736 632 2743 631 2748 635C2753 639 2751 646 2745 645C2745 645 2743 644 2741 644zM2475 624C2471 621 2469 617 2469 613C2469 607 2471 605 2479 605C2483 604 2488 603 2490 602C2493 602 2497 601 2498 601C2500 601 2505 600 2510 598C2521 594 2526 594 2530 598C2536 604 2532 608 2519 612C2514 613 2506 616 2501 618C2492 622 2481 626 2479 626C2478 626 2476 625 2475 624zM2704 590C2698 586 2697 577 2702 572C2706 568 2712 568 2725 571C2735 573 2744 573 2749 571C2754 568 2761 574 2760 580C2760 581 2754 585 2746 589C2741 591 2708 591 2704 590zM2022 582C2017 579 2010 567 2007 556C2002 536 2006 497 2017 476C2022 464 2024 463 2032 464C2042 465 2044 468 2040 475C2032 489 2029 497 2027 507C2026 511 2025 516 2024 519C2021 525 2020 537 2022 544C2023 546 2024 551 2025 555C2025 563 2027 566 2032 572C2036 576 2038 579 2036 582C2035 585 2027 585 2022 582zM2077 574C2076 574 2074 571 2073 569C2065 555 2065 537 2073 496C2080 462 2083 454 2090 450C2100 444 2110 451 2105 462C2099 477 2097 482 2095 490C2094 494 2093 499 2093 500C2093 501 2092 504 2090 507C2088 511 2087 514 2087 518C2087 520 2086 524 2086 527C2081 542 2080 553 2084 563C2087 571 2084 577 2077 574zM2458 562C2450 555 2451 549 2461 544C2479 535 2484 533 2498 532C2506 531 2515 531 2518 530C2524 530 2528 533 2530 538C2530 542 2528 545 2524 545C2518 543 2485 554 2474 561C2468 566 2462 566 2458 562zM2750 563C2749 561 2750 559 2752 559C2753 560 2754 561 2754 562C2753 565 2751 566 2750 563zM2657 491C2643 484 2646 442 2663 410C2669 398 2671 395 2677 394C2684 393 2690 396 2690 401C2690 404 2683 419 2676 432C2674 436 2671 442 2670 446C2668 451 2666 456 2665 457C2661 462 2661 472 2664 482C2666 489 2666 489 2664 491C2661 493 2660 493 2657 491zM2626 490C2621 488 2612 471 2610 459C2605 427 2615 404 2628 417C2632 420 2632 423 2629 433C2628 439 2628 442 2629 454C2630 470 2631 472 2637 480C2641 485 2642 488 2640 489C2639 490 2628 491 2626 490zM3246 120C3228 109 3219 79 3222 44C3224 22 3226 17 3236 16C3247 15 3250 21 3245 30C3243 35 3243 37 3242 47C3241 53 3241 60 3240 62C3238 74 3246 101 3254 110C3260 115 3260 119 3255 122C3252 124 3251 123 3246 120zM3296 111C3288 104 3286 80 3291 62C3292 58 3294 53 3294 50C3295 48 3296 45 3296 43C3297 41 3299 35 3301 30C3309 11 3313 7 3323 9C3330 10 3332 12 3332 17C3332 21 3331 23 3329 25C3325 28 3321 36 3315 50C3312 56 3309 63 3307 65C3305 67 3304 69 3303 70C3303 73 3304 99 3305 106C3306 113 3301 116 3296 111z"/></svg></h1></div>
+</header>
+<dialog id="menu" aria-label="メニュー"><a href="#count">クランクインまで</a><a href="#news">お知らせ</a><a href="#plan">よく使うリンク</a><a href="#docsec">資料一覧</a><button type="button" id="mc">閉じる</button></dialog>
+<main>
+<p class="in intro">岡崎組の制作進行資料をまとめた<span style="display:inline-block">データベースです。</span></p>
+<section class="in" id="count"><div><h2 id="cl">クランクインまで</h2><p id="cd">3月1日</p><p class="s">2027年3月1日（月）目標</p></div><div id="cal" role="img" aria-label="クランクインまでのカレンダー。過ぎた日にバツ、3月1日に丸"></div></section>
+<section class="in" id="news"><h2>お知らせ</h2><ul></ul><button id="more" type="button" hidden></button></section>
+<section class="in" id="plan"><h2>よく使うリンク</h2><div class="ln">
+<a href="https://app.notion.com/p/43c0e15baa6880c39ac8da6e31751bbe?v=43c0e15baa688060b6dc000c9688e619&amp;source=copy_link">スケジュール<span>Notion</span></a>
+<a href="https://app.notion.com/p/43c0e15baa68802f9d88ff8f0dbb853b?v=43c0e15baa6880559e53000c169eae1e&amp;source=copy_link">Todo<span>Notion</span></a>
+<a href="staff-list.pdf" target="_blank" rel="noopener">スタッフリスト<span>PDF</span></a>
+</div></section>
+<section class="in" id="docsec"><h2>資料一覧</h2><div id="chips"></div><ul id="docs"></ul></section>
+</main>
+<footer>立命館大学 映像学部 映画制作論2026　岡崎組</footer>
+</div>
+<div id="view" hidden>
+<div id="bar"><a href="#top">一覧へ</a><h2 id="vt" tabindex="-1"></h2><button id="zoom" type="button" aria-pressed="false">拡大</button></div>
+<p id="msg" role="status"></p>
+<div id="pages"></div>
+</div>
+<script>
+{
+// お知らせはここに足す。日付の新しい順に並び、7日以内のものに「新着」がつく。5件目からは「もっと見る」の中
+// {date:'2026-12-21', title:'見出し', text:'本文（なくてもいい。改行は\n）', doc:'s7' か url:'https://…'（なくてもいい）, go:'リンクの文字'}
+const NEWS=[
+{date:'2026-12-21', title:'制作サイトを作りました', text:'脚本の各稿、ルックイメージボード、スケジュール、Todo、スタッフリストをここから見られます。'},
+{date:'2026-12-15', title:'第七稿ができました', text:'脚本部の全員で書いた稿です。', doc:'s7', go:'第七稿を読む'},
+{date:'2026-12-03', title:'今年の制作作品に決まりました', text:'投票で『フォーカス・ブリージング』に決定。部署分けもしました。'},
+];
+// 資料はここに1行ずつ足す。日付の新しい順に並ぶ。分類が増えたら絞り込みボタンも勝手に増える
+// サイト内で読む資料: {cat:'分類', name:'資料名', date:'2026-12-15', doc:'s7', note:'ひとこと'}（s7.json に1行1ページの画像。rtl:1 は縦書き）
+// 外部リンク: doc の代わりに url:'https://…'
+const DOCS=[
+{cat:'脚本', name:'第七稿', date:'2026-12-15', doc:'s7', rtl:1, split:0.5, note:'脚本部　26ページ'},
+{cat:'撮影・照明', name:'ルックイメージボード VOL.01', date:'2026-12-07', doc:'look', html:1, note:'岡崎真道　文章のみ'},
+{cat:'脚本', name:'第五稿', date:'2026-11-29', doc:'s5', rtl:1, split:0.5187, note:'岡崎真道　24ページ'},
+{cat:'脚本', name:'第二稿', date:'2026-11-15', doc:'s2', rtl:1, split:0.5173, note:'岡崎真道　36ページ'},
+{cat:'脚本', name:'初稿', date:'2026-11-01', doc:'s1', rtl:1, split:0.4997, note:'岡崎真道　31ページ'},
+];
+const START=new Date(2027,2,1); // クランクイン目標日
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const cats=[...new Set(DOCS.map(d=>d.cat))];
+DOCS.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+$('docs').innerHTML=DOCS.map(d=>`<li data-c="${esc(d.cat)}"><a href="${d.doc?'#'+d.doc:esc(d.url)}"><span class="d">${d.date?d.date.split('-').slice(1).map(Number).join('/'):''}</span><b>${esc(d.name)}</b><span class="s">${esc(d.cat)}　${esc(d.note)}</span></a></li>`).join('');
+$('chips').innerHTML=['すべて',...cats].map((c,i)=>`<button type="button" aria-pressed="${!i}">${esc(c)}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);
+for(const l of $('docs').children)l.hidden=b!==$('chips').firstChild&&l.dataset.c!==b.textContent;
+[...$('docs').children].filter(l=>!l.hidden).forEach((l,i)=>move(l,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],320,{delay:Math.min(i,8)*40}))});
+// 動き。「視差効果を減らす」設定の端末では動かさない
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.2,.8,.2,1)';
+const move=(el,frames,ms,o={})=>calm.matches||!el?.animate?Promise.resolve():el.animate(frames,{duration:ms,easing:EASE,fill:'backwards',...o}).finished.catch(()=>{});
+const M=$('menu'),UP={transform:'translateY(-100%)'},ON={transform:'none'},bd={pseudoElement:'::backdrop'};
+let closing=false;
+const openMenu=()=>{M.showModal();move(M,[UP,ON],420);move(M,[{opacity:0},{opacity:1}],300,bd);
+[...M.children].forEach((x,i)=>move(x,[{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],380,{delay:110+i*55}))};
+const closeMenu=async()=>{if(closing||!M.open)return;closing=true;
+await Promise.all([move(M,[ON,UP],260,{easing:'cubic-bezier(.5,0,.8,.4)',fill:'both'}),move(M,[{opacity:1},{opacity:0}],260,{...bd,fill:'both'})]);
+M.close();M.getAnimations({subtree:true}).forEach(a=>a.cancel());closing=false};
+$('mb').addEventListener('click',openMenu);
+// お知らせ
+{const box=$('news').querySelector('ul'),now=new Date(),day=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+NEWS.sort((a,b)=>b.date.localeCompare(a.date));
+box.innerHTML=NEWS.map((n,i)=>{const u=n.doc?'#'+n.doc:n.url,old=(now-day(n.date))/864e5;
+return `<li${i>3?' hidden':''}><${u?`a href="${esc(u)}"`:'div'}><span class="d">${n.date.split('-').slice(1).map(Number).join('/')}</span><b>${esc(n.title)}${old>=0&&old<7?'<i>新着</i>':''}</b>${n.text?`<p>${esc(n.text)}</p>`:''}${u?`<span class="go">${esc(n.go||'開く')}</span>`:''}</${u?'a':'div'}></li>`}).join('')||'<li><div><p>お知らせはまだありません。</p></div></li>';
+const rest=[...box.children].slice(4),m=$('more');m.hidden=!rest.length;m.textContent=`もっと見る（あと${rest.length}件）`;
+m.addEventListener('click',()=>{m.hidden=true;rest.forEach((l,i)=>{l.hidden=false;move(l,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],320,{delay:Math.min(i,8)*40})})})}
+M.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+M.addEventListener('click',async e=>{const l=e.target.closest('a');if(l)e.preventDefault();
+if(l||e.target===M||e.target.closest('button')){await closeMenu();if(l){history.replaceState(null,'',l.hash);document.querySelector(l.hash).scrollIntoView({behavior:calm.matches?'auto':'smooth'})}}});
+const phone=matchMedia('(max-width:699px)');let PAGES=[];
+const draw=d=>{const cut=d.split&&phone.matches&&!$('view').classList.contains('big');
+$('zoom').hidden=!!d.html;$('zoom').textContent=d.split&&phone.matches?(cut?'ページ全体':'大きく'):$('view').classList.contains('big')?'もとに戻す':'拡大';
+$('pages').replaceChildren(...PAGES.map(([w,h,src],i)=>{const f=document.createElement('div'),no=document.createElement('span');f.className='pg';no.className='no';no.textContent=`${i+1} / ${PAGES.length}`;f.append(no);
+const half=cut&&i>0,k=Math.max(d.split,1-d.split);if(half)f.classList.add('half');
+for(const side of half?['右','左']:['']){const fr=document.createElement('div'),m=new Image(w,h);fr.className='fr';m.decoding='async';m.alt=`${d.name} ${i+1}ページ目${side&&'の'+side+'半分'}`;
+if(half){m.style.width=100/k+'%';m.style.marginLeft=side==='右'?-d.split/k*100+'%':(k-d.split)/k*100+'%'}m.src=src;fr.append(m);f.append(fr)}return f}))};
+phone.addEventListener('change',()=>{const d=DOCS.find(x=>x.doc===cur);if(d&&!d.html&&PAGES.length)draw(d)});
+let y=0,cur='';
+const show=async()=>{const k=location.hash.slice(1),d=DOCS.find(x=>x.doc===k);
+const IN=x=>[{opacity:0,transform:`translateX(${x}px)`},{opacity:1,transform:'none'}],OUT=x=>[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${x}px)`}];
+if(!d){if(!cur)return;cur='';await move($('view'),OUT(28),160,{easing:'ease-in'});if(cur)return;
+$('view').hidden=true;$('list').hidden=false;scrollTo({top:y,behavior:'instant'});$('pages').replaceChildren();move($('list'),IN(-28),320);return}
+if(cur===k)return;if(!cur)y=scrollY;cur=k;
+if(!$('list').hidden){await move($('list'),OUT(-28),160,{easing:'ease-in'});if(cur!==k)return}
+$('list').hidden=true;$('view').hidden=false;$('vt').textContent=d.name;$('pages').replaceChildren();PAGES=[];$('zoom').hidden=true;zoom(false);scrollTo({top:0,behavior:'instant'});$('vt').focus({preventScroll:true});move($('view'),IN(28),320);
+$('msg').hidden=false;$('msg').textContent='読み込み中…';
+try{const r=await fetch(k+(d.html?'.html':'.json'));if(!r.ok)throw 0;
+if(d.html){const t=await r.text();if(cur!==k)return;$('pages').innerHTML=t}
+else{const ps=await r.json();if(cur!==k)return;PAGES=ps;draw(d)}
+$('msg').hidden=true;move($('pages'),[{opacity:0},{opacity:1}],350)}
+catch(e){if(cur===k)$('msg').textContent='資料を読み込めませんでした。一覧に戻って、もう一度開いてください。'}};
+// 拡大しても同じページに留まる。縦書きは右端から読む
+const zoom=on=>{const d=DOCS.find(x=>x.doc===cur),i=[...$('pages').children].findIndex(p=>p.getBoundingClientRect().bottom>80);
+$('view').classList.toggle('big',on);$('view').classList.toggle('sp',!!d?.split);$('zoom').setAttribute('aria-pressed',on);
+if(!d||d.html||!$('pages').children.length)return;draw(d);
+for(const p of $('pages').querySelectorAll('.fr'))p.scrollLeft=on&&d.rtl?p.scrollWidth:0;
+const at=$('pages').children[i];if(at)scrollTo({top:scrollY+at.getBoundingClientRect().top-54,behavior:'instant'})};
+$('zoom').addEventListener('click',()=>{zoom(!$('view').classList.contains('big'));move($('pages'),[{opacity:.15},{opacity:1}],320)});
+addEventListener('hashchange',show);show();
+const count=()=>{const t=new Date(),n=Math.round((START-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+$('cl').textContent=n>0?'クランクインまで':'クランクイン';
+$('cd').innerHTML=n>0?`あと<b>${n}</b>日`:n===0?'今日':`<b>${1-n}</b>日目`;
+// カレンダー: 先週から2週ずつ並べて、過ぎた日にバツ、クランクインの日に丸
+$('cal').hidden=n<1;if(n<1)return;
+const N=new Date(t.getFullYear(),t.getMonth(),t.getDate()),at=(d,k)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+k),a=at(N,-N.getDay()-7);
+const X=['M7 6C12 12 19 19 25 25M24 5C18 12 12 18 6 26','M6 8C13 13 18 18 26 23M25 7C20 11 11 20 8 25','M8 5C12 13 20 20 24 26M26 8C19 12 13 19 6 24'];
+let o=[...'日月火水木金土日月火水木金土'].map((w,i)=>`<span class="h${i%7?'':' r'}">${w}</span>`).join('');
+for(let k=0;;k++){const d=at(a,k);if(d>START&&k%14===0)break;const g=+d===+START,past=d<N;
+o+=`<span class="${g?'g':(d.getDay()?'':'r ')+(past?'o ':'')+(d.getDate()===1?'m':'')}">${g||d.getDate()===1?(d.getMonth()+1)+'/':''}${d.getDate()}${past?`<svg viewBox="0 0 32 32" preserveAspectRatio="none"><path pathLength="1" d="${X[k%3]}"/></svg>`:g?'<svg viewBox="0 0 44 44" preserveAspectRatio="none"><path pathLength="1" d="M30 5C17 1 4 9 4 22S15 41 25 40 41 31 40 20 29 3 17 6"/></svg>':''}</span>`}
+const key=N+''+phone.matches;if($('cal').dataset.d===key)return;$('cal').dataset.d=key;$('cal').innerHTML=o;
+if(phone.matches){const c=[...$('cal').children].slice(14),w=Math.floor(c.findIndex(x=>x.classList.contains('g'))/7);
+c.forEach((x,i)=>{const k=Math.floor(i/7);x.hidden=k>w||(w>5&&k>3&&k<w)});
+if(w>5){const g=document.createElement('span');g.className='gap';g.textContent=`（この間 ${w-4}週間）`;c[w*7].before(g)}}};
+phone.addEventListener('change',()=>count());
+const pen=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;pen.disconnect();
+const ps=[...$('cal').querySelectorAll('path')],D={strokeDasharray:'1 1'};
+ps.forEach((q,i)=>{const last=i===ps.length-1;move(q,[{...D,strokeDashoffset:1},{...D,strokeDashoffset:0}],last?900:260,{delay:last?350+i*110:200+i*110,easing:'ease-in-out'})})},{threshold:.4});pen.observe($('cal'));
+count();setInterval(count,6e4);document.addEventListener('visibilitychange',count);
+}
+</script>
+</body>
+</html>
